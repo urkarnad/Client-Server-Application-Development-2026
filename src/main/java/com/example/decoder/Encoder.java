@@ -3,9 +3,32 @@ package com.example.decoder;
 import javax.crypto.Cipher;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.ByteBuffer;
+import java.util.concurrent.BlockingQueue;
 
 
-public class Encoder {
+public class Encoder implements Runnable {
+    private final BlockingQueue<Packet> inputQueue;
+    private final BlockingQueue<byte[]> outputQueue;
+
+    public Encoder(BlockingQueue<Packet> inputQueue, BlockingQueue<byte[]> outputQueue) {
+        this.inputQueue = inputQueue;
+        this.outputQueue = outputQueue;
+    }
+
+    @Override
+    public void run() {
+        while (!Thread.currentThread().isInterrupted()) {
+            try {
+                Packet packet = inputQueue.take();
+                outputQueue.put(encode(packet));
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            } catch (Exception e) {
+                System.out.println("Encrypting error: " + e.getMessage());
+            }
+        }
+    }
+
     public static byte[] encode(Packet packet) throws Exception {
         byte bMagic = 0x13;
 
