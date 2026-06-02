@@ -3,8 +3,31 @@ package com.example.decoder;
 import javax.crypto.Cipher;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.ByteBuffer;
+import java.util.concurrent.BlockingQueue;
 
-public class Decoder {
+public class Decoder implements Runnable {
+    private final BlockingQueue<byte[]> inputQueue;
+    private final BlockingQueue<Packet> outputQueue;
+
+    public Decoder(BlockingQueue<byte[]> inputQueue, BlockingQueue<Packet> outputQueue) {
+        this.inputQueue = inputQueue;
+        this.outputQueue = outputQueue;
+    }
+
+    @Override
+    public void run(){
+        while(!Thread.currentThread().isInterrupted()){
+            try {
+                byte[] rawMessage = inputQueue.take();
+                outputQueue.put(decode(rawMessage));
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            } catch (Exception e) {
+                System.out.println("Decrypting error: " + e.getMessage());
+            }
+        }
+    }
+
     public static Packet decode(byte[] input) throws Exception {
         ByteBuffer buffer = ByteBuffer.wrap(input);
 
