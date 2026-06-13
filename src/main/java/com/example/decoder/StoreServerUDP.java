@@ -50,7 +50,7 @@ public class StoreServerUDP {
 
             Decoder decoder = new Decoder(rawQueue, packetQueue);
             Processor processor = new Processor(packetQueue, processedQueue);
-            Encoder encoder = new Encoder(packetQueue, outQueue);
+            Encoder encoder = new Encoder(processedQueue, outQueue);
 
             ExecutorService pipeline = Executors.newFixedThreadPool(3);
             pipeline.submit(decoder);
