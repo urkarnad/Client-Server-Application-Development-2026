@@ -43,7 +43,7 @@ public class SQLiteProductDb implements ProductDB{
     @Override
     public int count() {
         try (PreparedStatement ps = connection.prepareStatement("SELECT COUNT(*) FROM products");
-                    ResultSet rs = ps.executeQuery()) {
+             ResultSet rs = ps.executeQuery()) {
             if (rs.next()){
                 return rs.getInt(1);
             }
@@ -58,7 +58,7 @@ public class SQLiteProductDb implements ProductDB{
     @Override
     public List<Product> getAll() {
         try (PreparedStatement ps = connection.prepareStatement("SELECT * FROM products");
-        ResultSet rs = ps.executeQuery()) {
+             ResultSet rs = ps.executeQuery()) {
             List<Product> list = new ArrayList<>();
 
             while (rs.next()) {

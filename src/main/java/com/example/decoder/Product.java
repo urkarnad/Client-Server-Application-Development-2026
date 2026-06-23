@@ -1,5 +1,7 @@
 package com.example.decoder;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.util.Objects;
 
 public class Product {
@@ -8,6 +10,9 @@ public class Product {
     private String category;
     private int quantity;
     private double price;
+
+    public Product() {
+    }
 
     public Product(String name, String category, int quantity, double price) {
         this.id = null;
@@ -41,6 +46,7 @@ public class Product {
         this.name = name;
     }
 
+    @JsonProperty("category")
     public String geyCategory() {
         return category;
     }
